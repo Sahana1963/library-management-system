@@ -1,0 +1,54 @@
+<div class="app-shell">
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" routerLink="/" aria-label="Neighbourhood Library home">
+        <span class="brand-mark" aria-hidden="true">L</span>
+        <span class="brand-name">Neighbourhood Library</span>
+      </a>
+
+      @if (userStore.selectedUser(); as user) {
+        <nav class="main-nav" aria-label="Main navigation">
+          @if (user.role === 'member') {
+            <a routerLink="/books" routerLinkActive="active">Browse books</a>
+            <a routerLink="/my-loans" routerLinkActive="active">My borrowed books</a>
+          } @else {
+            <a routerLink="/loans" routerLinkActive="active">Active loans</a>
+          }
+        </nav>
+      }
+
+      <div class="user-picker">
+        <label class="visually-hidden" for="mock-user">Mock user</label>
+        <select
+          id="mock-user"
+          [value]="userStore.selectedUser()?.id ?? ''"
+          (change)="selectUser($event)"
+          [disabled]="userStore.users().length === 0"
+        >
+          @for (user of userStore.users(); track user.id) {
+            <option [value]="user.id">{{ user.name }} ({{ user.role }})</option>
+          }
+        </select>
+        @if (userStore.selectedUser(); as user) {
+          <span class="role-label">{{ user.role }}</span>
+        }
+      </div>
+    </div>
+  </header>
+
+  <div class="content-wrap">
+    @if (notifications.message(); as message) {
+      <div class="notice" role="alert">
+        <span>{{ message }}</span>
+        <button type="button" class="dismiss-button" aria-label="Dismiss message" (click)="notifications.clear()">
+          ×
+        </button>
+      </div>
+    }
+
+    <main class="main-content">
+      <router-outlet />
+    </main>
+    <footer class="site-footer">A small library, shared by the neighbourhood.</footer>
+  </div>
+</div>

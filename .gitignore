@@ -1,0 +1,13 @@
+cd "C:\Users\sahan\OneDrive\Desktop\Library Manegment System\backend"
+npm install --legacy-peer-deps
+npm run seed
+npm run devcd "C:\Users\sahan\OneDrive\Desktop\Library Manegment System\backend"
+npm install --legacy-peer-deps
+npm run seed
+npm run devnode_modules/
+dist/
+frontend/.angular/
+frontend/dist/
+backend/data/*.sqlite
+backend/data/*.sqlite-shm
+backend/data/*.sqlite-wal

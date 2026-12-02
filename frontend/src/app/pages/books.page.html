@@ -1,0 +1,59 @@
+<section class="page-heading">
+  <div>
+    <p class="eyebrow">Catalogue</p>
+    <h1>Find your next read</h1>
+    <p class="intro">Search by title or author, then borrow an available copy.</p>
+  </div>
+</section>
+
+<form class="search-form" (ngSubmit)="searchBooks()">
+  <label for="book-search">Search books</label>
+  <div class="search-controls">
+    <input
+      id="book-search"
+      name="search"
+      type="search"
+      [(ngModel)]="searchText"
+      placeholder="Try a title or author"
+    />
+    <button class="button button-primary" type="submit">Search</button>
+  </div>
+</form>
+
+@if (loading()) {
+  <p class="state-message" role="status">Loading catalogue…</p>
+} @else if (books().length === 0) {
+  <p class="state-message">No books found. Try a different search.</p>
+} @else {
+  <div class="book-grid">
+    @for (book of books(); track book.id) {
+      <article class="book-card">
+        <div class="book-copy">
+          <p class="eyebrow">Book</p>
+          <h2>{{ book.title }}</h2>
+          <p class="byline">by {{ book.author }}</p>
+          <p class="availability">
+            {{ book.availableCopies }} available
+            <span aria-hidden="true">·</span>
+            {{ book.totalCopies }} total
+          </p>
+        </div>
+        <button
+          class="button"
+          [class.button-primary]="book.availableCopies > 0"
+          type="button"
+          [disabled]="book.availableCopies < 1 || borrowingBookId() !== null"
+          (click)="borrow(book)"
+        >
+          @if (borrowingBookId() === book.id) {
+            Borrowing…
+          } @else if (book.availableCopies > 0) {
+            Borrow
+          } @else {
+            Unavailable
+          }
+        </button>
+      </article>
+    }
+  </div>
+}

@@ -1,0 +1,39 @@
+<section class="page-heading">
+  <div>
+    <p class="eyebrow">Librarian</p>
+    <h1>Active loans</h1>
+    <p class="intro">Review borrowed books and record returns for members.</p>
+  </div>
+  <span class="count-pill">{{ loans().length }} active</span>
+</section>
+
+@if (loading()) {
+  <p class="state-message" role="status">Loading active loans…</p>
+} @else if (loans().length === 0) {
+  <p class="state-message">There are no active loans.</p>
+} @else {
+  <div class="loan-list">
+    @for (loan of loans(); track loan.id) {
+      <article class="loan-card">
+        <div class="loan-details">
+          <h2>{{ loan.bookTitle }}</h2>
+          <p class="member">{{ loan.memberName }} <span>({{ loan.memberEmail }})</span></p>
+          <p class="due-date">Due {{ loan.dueDate | date: 'mediumDate' }}</p>
+          @if (loan.isOverdue) {
+            <span class="overdue-badge">
+              Overdue · {{ loan.overdueDays }} {{ loan.overdueDays === 1 ? 'day' : 'days' }}
+            </span>
+          }
+        </div>
+        <button
+          class="button button-primary"
+          type="button"
+          [disabled]="returningLoanId() !== null"
+          (click)="returnLoan(loan)"
+        >
+          {{ returningLoanId() === loan.id ? 'Returning…' : 'Mark returned' }}
+        </button>
+      </article>
+    }
+  </div>
+}

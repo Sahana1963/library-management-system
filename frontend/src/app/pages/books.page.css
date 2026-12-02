@@ -1,0 +1,64 @@
+.search-form {
+  margin: 1.75rem 0 2rem;
+  max-width: 38rem;
+}
+
+.search-form label {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-size: 0.9rem;
+  font-weight: 650;
+}
+
+.search-controls {
+  display: flex;
+  gap: 0.65rem;
+}
+
+.search-controls input {
+  flex: 1;
+  min-width: 0;
+  padding: 0.72rem 0.85rem;
+  border: 1px solid var(--border);
+  border-radius: 0.55rem;
+  background: #fff;
+}
+
+.book-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr));
+  gap: 1rem;
+}
+
+.book-card {
+  display: flex;
+  min-height: 12rem;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 1.25rem;
+  border: 1px solid var(--border);
+  border-radius: 0.8rem;
+  background: #fff;
+  box-shadow: 0 0.25rem 1rem rgb(26 39 61 / 4%);
+}
+
+.book-card h2 {
+  margin: 0.35rem 0;
+  font-size: 1.15rem;
+}
+
+.byline,
+.availability {
+  margin: 0.35rem 0;
+  color: var(--muted);
+}
+
+.availability {
+  margin-top: 1rem;
+  font-size: 0.92rem;
+}
+
+.book-card .button {
+  align-self: flex-start;
+  margin-top: 1rem;
+}
