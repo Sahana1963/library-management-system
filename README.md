@@ -106,8 +106,6 @@ npm run build
 - SQLite uses a 5-second busy timeout and write-ahead logging. The loan is due exactly 14 days after its `borrowed_at` timestamp.
 - The mock-user dropdown is for local demonstration only and is not a substitute for production authentication.
 
-## AI usage note (fill in)
+## AI usage note 
 
-- **Tools used:** [Fill in]
-- **What I used them for:** [Fill in]
-- **One suggestion I changed or rejected, and why:** [Fill in]
+- **Tools used:** Copilot
